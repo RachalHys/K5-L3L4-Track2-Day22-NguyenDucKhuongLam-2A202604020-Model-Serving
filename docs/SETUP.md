@@ -36,12 +36,12 @@ python steps/1_kv.py
 "$LLAMA_BIN_DIR/llama-server" --list-devices
 ```
 
-Lệnh KV ở bước chuẩn bị chỉ thử phần tính; phần đối chiếu với server thực hiện
-ở phần 1.
+Lệnh KV trên kiểm tra phần tính từ config.
 
 ## Base logits cho KLD
 
-Base logits được tạo tại máy từ bản BF16, dùng văn bản của lab với context 512
+Base logits được tự tính bằng `llama-perplexity`, theo cách có sẵn trong starter
+phần 3. Dùng Qwen3-8B BF16 từ nguồn ở bảng trên, văn bản của lab, context 512
 và 8 chunk:
 
 ```bash
@@ -50,12 +50,4 @@ và 8 chunk:
   --kl-divergence-base models/Qwen3-8B-base.kld
 ```
 
-File đối chứng đã sẵn sàng cho phần 3. Truyền file qua `--kld-base`, giữ cùng
-context và số chunk.
-
-Các phép đo chính chưa chạy. Ngưỡng gate, dự đoán prompt và SLO sẽ được ghi
-trước phép đo tương ứng. Chỉ chạy `python verify.py` để tổng kiểm bài nộp
-sau khi đã có kết quả của cả bốn phần.
-
-Model, base logits, môi trường Python và log server được giữ ở máy,
-không đưa vào Git.
+Khi đo KLD, truyền file qua `--kld-base`, dùng cùng context và số chunk.

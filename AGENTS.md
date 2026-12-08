@@ -15,10 +15,12 @@
   tự nhiên, trung lập, ngắn gọn. Nêu cách làm, kết quả chính và nhận xét;
   chỉ giữ số liệu, ID và thuật ngữ cần để trả lời đề. Đặt lệnh chạy và chi tiết
   tái lập trong tài liệu bằng chứng, dùng liên kết ngắn trong phần diễn giải.
+  Không đưa ghi chú tiến độ, lịch sử tìm kiếm hay trao đổi vào tài liệu bài nộp.
   Khai báo AI đúng phạm vi hỗ trợ và cách kiểm chứng, vừa đủ.
 - Trước khi xác nhận xong, đối chiếu từng yêu cầu với kết quả thực tế, kiểm
   số trong report và liên kết bằng chứng. `python -m pytest -q tests` kiểm
   helper; `python verify.py` kiểm bài nộp sau khi đủ bốn phần, không cho điểm.
 - Giữ checkpoint và log thao tác riêng dưới `~/.local/share/codex-work/`.
-  Commit/push trong phạm vi được phép sau khi rà soát; theo khoảng thời gian
-  thực quy định ở `../AGENTS.md`, không chỉnh timestamp.
+  Commit/push từng CP sau khi rà soát. Khoảng thời gian mỗi CP khoảng 5–20
+  phút tùy độ khó; CP dài dành nhiều thời gian hơn. Dùng thời gian thực,
+  không chỉnh timestamp hay căn commit đúng sát mốc.
