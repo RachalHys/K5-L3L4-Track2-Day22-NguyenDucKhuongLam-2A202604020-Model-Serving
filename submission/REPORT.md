@@ -36,7 +36,17 @@ Cả hai kiểu đều khớp số server cấp phát, đạt mức chênh lệc
 
 ## 2 · Thứ tự prompt
 
-[điền: TTFT trung vị của A, B (reuse 0), B (reuse 256) và cache_n. Trước khi đo bạn dự đoán gì? Kết quả có khác dự đoán không, vì sao?]
+Dự đoán trước khi đo: A có TTFT thấp hơn B; bật reuse 256 không giúp B dùng lại phần prompt cố định.
+
+Bảng ghi trung vị của 20 lượt mỗi biến thể, một slot, không tính lượt warm-up:
+
+| Bố cục | TTFT trung vị (ms) | Token từ cache | Token tính lại |
+|---|---:|---:|---:|
+| A · reuse 0 | 27 | 2990 | 42,5 |
+| B · reuse 0 | 952 | 14 | 3018,5 |
+| B · reuse 256 | 935 | 14 | 3018,5 |
+
+B chậm hơn A khoảng 35 lần, phù hợp với dự đoán. A giữ khối system và tool ở đầu nên dùng lại gần hết prompt. Với B, token giờ thay đổi ở đầu khiến phần sau phải tính lại. Reuse 256 vẫn chỉ dùng lại 14 token: cơ chế này bỏ qua đoạn thừa trong cache, không bỏ qua token mới đã thay đổi trong prompt. [Kết quả prompt](../results/prompt_order.json).
 
 ![TTFT theo lượt](../results/prompt_order.svg)
 
