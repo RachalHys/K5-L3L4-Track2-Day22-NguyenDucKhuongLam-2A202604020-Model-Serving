@@ -52,9 +52,23 @@ B chậm hơn A khoảng 35 lần, phù hợp với dự đoán. A giữ khối 
 
 ## 3 · Quant ladder và gate
 
-Ngưỡng (đã ghi trong `submission/gate.json` trước khi đo): [điền ba ngưỡng và một câu lý do]
+Ngưỡng ghi trước khi đo: mean KLD ≤ 0,05; trùng token đầu ≥ 90%; tụt điểm tiếng Việt ≤ 5 điểm phần trăm so với Q8_0. Mức này ưu tiên giữ chất lượng gần bản lớn nhất, chấp nhận tối đa một câu sai thêm trong bộ 30 câu.
 
-[điền: bảng kích thước, tg t/s ± độ lệch, pp t/s, mean KLD, same-top %, điểm tiếng Việt, qua/trượt gate. Quant tăng tốc pha nào, không tăng tốc pha nào?]
+Đo prefill pp512 và decode tg128, mỗi phép đo lặp 5 lần; bảng ghi trung bình ± độ lệch chuẩn.
+
+| Bản Qwen3-8B | GiB | Decode (token/s) | Prefill (token/s) |
+|---|---:|---:|---:|
+| Q4_K_M | 4.68 | 91.8 ± 0.2 | 4253 ± 138 |
+| Q8_0 | 8.11 | 56.7 ± 0.7 | 4564 ± 153 |
+
+Base logits tự tính từ Qwen3-8B BF16 trên văn bản LogiX của lab, 8 chunk × 512 token; nguồn model và lệnh tạo ở [hướng dẫn chạy](../docs/SETUP.md). Điểm tiếng Việt so với Q8_0, bản lớn nhất trong hai bản đo.
+
+| Bản | Mean KLD | Trùng token đầu (%) | Tỉ lệ PPL | Tiếng Việt | Gate |
+|---|---:|---:|---:|---:|---|
+| Q4_K_M | 0.01264 | 90.93 | 1.014 | 24/30 | Qua |
+| Q8_0 | 0.00059 | 96.62 | 1.002 | 23/30 | Qua |
+
+Q4_K_M nhanh hơn khoảng 62% ở decode, còn prefill thấp hơn khoảng 7% so với Q8_0. Quant giúp tăng tốc decode trong lượt đo này, không tăng tốc prefill. Cả hai qua gate; chọn Q4_K_M để đo tải vì decode nhanh hơn và dùng ít bộ nhớ hơn. Q4 đúng thêm một câu tiếng Việt, nhưng chênh một câu trên bộ nhỏ chưa đủ để xem là tốt hơn về chất lượng. [Kết quả quant](../results/quant.json).
 
 ![Quant ladder](../results/quant.svg)
 
