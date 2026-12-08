@@ -1,0 +1,85 @@
+{
+  "created": "2026-12-08T18:12:34+07:00",
+  "scope": "setup only; main experiments not run",
+  "machine": {
+    "os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "arch": "x86_64",
+    "python": "3.12.3",
+    "chip": "13th Gen Intel(R) Core(TM) i5-13400F",
+    "ram_gb": 23,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti, 16311 MiB"
+  },
+  "engine": "version: 1.1.1-dev (build 12977, commit 1579b0254) built with GNU 13.3.0 for Linux x86_64",
+  "python": "3.12.3",
+  "uv": "uv 0.11.33 (x86_64-unknown-linux-gnu)",
+  "pytest": "9.2.0",
+  "binary_archives": [
+    {
+      "name": "llama-b12977-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "bytes": 229754183,
+      "sha256": "894a5a682bf6dd95782b2f3225da8eb042ec99dc1d934b0d6d8ac1088a2b9ef9",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-ubuntu-cuda-12.8-x64.tar.gz"
+    },
+    {
+      "name": "cudart-llama-b12977-bin-ubuntu-cuda-12.8-x64.tar.gz",
+      "bytes": 594373580,
+      "sha256": "55bdcd57443b431f9397a7256dc9d292ceb9b001e452405be0d72662bc948964",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/cudart-llama-b12977-bin-ubuntu-cuda-12.8-x64.tar.gz"
+    }
+  ],
+  "checks": {
+    "public_tests_passed": 41,
+    "public_tests_log": "results/setup-tests.txt",
+    "calculator_configs": 5,
+    "calculator_server_check_done": false,
+    "native_tokenization_matches": true,
+    "kld_text_tokens": 11761
+  },
+  "models": [
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "bytes": 5027783488,
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "source": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf",
+      "smoke": {
+        "health": true,
+        "generation_ok": true,
+        "cuda_full_offload": true,
+        "ctx": 512,
+        "output": "4"
+      }
+    },
+    {
+      "model": "Qwen3-8B-Q8_0.gguf",
+      "bytes": 8709518112,
+      "sha256": "408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6",
+      "source": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q8_0.gguf",
+      "smoke": {
+        "health": true,
+        "generation_ok": true,
+        "cuda_full_offload": true,
+        "ctx": 512,
+        "output": "4"
+      }
+    },
+    {
+      "model": "Qwen3-8B-BF16.gguf",
+      "bytes": 16388044384,
+      "sha256": "5e416a2020fe63e76ea13c8979be35fc6070aaf3578f7876400c55c2f5c3eb30",
+      "source": "https://huggingface.co/unsloth/Qwen3-8B-GGUF/resolve/a6adef130ffb23ddaf1a62fec9dced968c9bc482/Qwen3-8B-BF16.gguf"
+    }
+  ],
+  "base_logits": {
+    "file": "models/Qwen3-8B-base.kld",
+    "reference_model": "Qwen3-8B-BF16.gguf",
+    "ctx": 512,
+    "chunks": 8,
+    "vocab_size": 151936,
+    "bytes": 619931604,
+    "sha256": "d0d303c60a6dd18aa0d358d4735aec5653540b47caf3087223f671435efc39ee",
+    "text": "data/logix/kld_text.txt",
+    "text_sha256": "c7df65197be1e5a2dccc0538643d7f391888d5f3b490db54c3933ef10405d6d0",
+    "header_size_tokens_match": true,
+    "generation_log": "results/logs/setup-base-logits.log"
+  }
+}

@@ -1,7 +1,8 @@
 # LAB 22 · Báo cáo: engine + quant nào cho Trợ lý Vận hành trên máy của chúng tôi?
 
-Nhóm: [điền tên, 1–3 người] · Máy: [điền chip, RAM, GPU nếu có] · Engine + phiên bản: [điền, ví dụ llama.cpp b12977]
-Model: [điền, ví dụ Qwen3-8B] · Ngày đo: [điền]
+Sinh viên: Nguyễn Đức Khương Lam · MSSV: 2A202604020
+Máy: Intel Core i5-13400F, RAM khoảng 23 GB trong WSL2, NVIDIA RTX 5060 Ti 16 GB.
+Engine + phiên bản: llama.cpp b12977 (CUDA 12.8) · Model: Qwen3-8B · Ngày đo: [điền]
 
 ## Khuyến nghị
 
@@ -41,3 +42,5 @@ Ngưỡng (đã ghi trong `submission/gate.json` trước khi đo): [điền ba 
 ## Giới hạn
 
 [điền: điều gì có thể làm số của bạn sai hoặc không áp dụng được ở nơi khác: máy đang chạy app khác, số lần lặp, model nhỏ hơn đề, tập văn bản KLD nhỏ, task tiếng Việt chỉ 30 câu…]
+
+Có sử dụng Codex (OpenAI) hỗ trợ tìm hiểu yêu cầu, chuẩn bị môi trường và rà soát tài liệu. Kết quả chuẩn bị được kiểm tra bằng bộ test của lab và chạy thử model trên máy.
