@@ -51,3 +51,24 @@ và 8 chunk:
 ```
 
 Khi đo KLD, truyền file qua `--kld-base`, dùng cùng context và số chunk.
+
+## Các phép đo
+
+Chạy các starter theo [README](../README.md), với tham số dùng trong bài:
+
+| Phần | Tham số |
+|---|---|
+| KV | Context 4.096; KV f16 và q8_0 |
+| Prompt | 20 lượt mỗi biến thể; 1 slot; sinh 8 token |
+| Quant | pp512 và tg128, lặp 5 lần; KLD 8 × 512; 30 câu tiếng Việt so với Q8_0 |
+| Tải | Q4_K_M; 1, 2, 4 slot và thử thêm 8 slot; 20 request mỗi mức; sinh 32 token; prefix chung; seed 22 |
+
+Phần quant dùng `--reference Qwen3-8B-Q8_0.gguf`. Phần tải chọn rate tự động,
+SLO TTFT p95 ≤ 2 s và ITL ≤ 100 ms. Các tham số, số đo và biểu đồ nằm trong
+`results/`; kết quả tổng kiểm ở [log kiểm tra bài nộp](../results/checks/verify.txt)
+và [log test](../results/checks/tests.txt).
+
+Phần mở rộng dùng hàm `trim_demo` của starter phần 2 để thử cắt đoạn đầu prompt;
+[kết quả cắt prompt](../results/extensions/trim_demo.json). Thử riêng 8 slot
+với cùng dãy rate của lượt cơ bản; [số đo](../results/extensions/sweep_8slots.json)
+và [biểu đồ 8 slot](../results/extensions/sweep_8slots.svg).

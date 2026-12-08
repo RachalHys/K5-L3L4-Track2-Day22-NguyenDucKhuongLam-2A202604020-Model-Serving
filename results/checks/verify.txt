@@ -1,0 +1,29 @@
+PASS  1 · KV calculator                5 config tính được (cần ≥ 3)
+PASS  1 · khớp server                  2 lần đối chiếu, lệch lớn nhất 0.00 % (cần ≤ 2 %)
+PASS  2 · thứ tự prompt                bố cục đã đo: ['A', 'B'] (cần A và B)
+PASS  2 · đủ lượt                      mỗi biến thể ≥ 20 lượt
+PASS  2 · cache_n                      có số token lấy từ cache mỗi lượt
+PASS  3 · quant ladder                 2 bản quant (cần ≥ 2)
+PASS  3 · lặp lại                      mọi số tốc độ có ≥ 3 lần lặp
+PASS  3 · cửa 1 + cửa 3                có KLD và điểm tiếng Việt cho mọi bản
+PASS  3 · ngưỡng viết trước khi đo     gate.json sửa lần cuối 2026-12-08T20:52:32, số đo lúc 2026-12-08T20:53:57
+PASS  4 · open-loop                    kiểu tải: open-loop poisson
+PASS  4 · SLO                          SLO: {'ttft_p95_s': 2.0, 'itl_s': 0.1}
+PASS  4 · số slot                      -np đã đo: [1, 2, 4] (cần ≥ 2 mức)
+PASS  4 · số mức tải                   mỗi đường ≥ 4 mức rate
+PASS  4 · knee                         knee: [2.45, 2.45, 3.062]
+PASS  REPORT · đã điền                 không còn ô [điền …]
+PASS  REPORT · mục Khuyến nghị         
+PASS  REPORT · mục KV                  
+PASS  REPORT · mục Thứ tự prompt       
+PASS  REPORT · mục Quant               
+PASS  REPORT · mục Knee                
+PASS  REPORT · mục Giới hạn            
+PASS  REPORT · số knee                 REPORT có ít nhất một giá trị knee của results/sweep.json
+PASS  REPORT · tên bản quant           REPORT nêu tên bản quant khuyến nghị
+PASS  REPORT · số tốc độ               có tg t/s khớp results/quant.json
+PASS  REPORT · gate                    bản khuyến nghị qua gate (hoặc ghi rõ là trượt)
+PASS  REPORT · số TTFT                 REPORT có TTFT trung vị khớp results/prompt_order.json
+
+26 PASS · 0 FAIL · 0 INFO
+verify.py chỉ kiểm tra deliverable có đủ và khớp nhau; điểm do TA chấm theo RUBRIC.md.

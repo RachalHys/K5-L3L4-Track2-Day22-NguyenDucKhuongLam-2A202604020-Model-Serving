@@ -1,0 +1,73 @@
+{
+ "created": "2026-12-08T21:37:33+0700",
+ "engine": "llama.cpp version: 1.1.1-dev (build 12977, commit 1579b0254) built with GNU 13.3.0 for Linux x86_64",
+ "machine": {
+  "os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+  "arch": "x86_64",
+  "python": "3.12.3",
+  "chip": "13th Gen Intel(R) Core(TM) i5-13400F",
+  "ram_gb": 23,
+  "gpu": "NVIDIA GeForce RTX 5060 Ti, 16311 MiB"
+ },
+ "model": "Qwen3-8B-Q4_K_M.gguf",
+ "ctx": 8192,
+ "np": 1,
+ "trim_demo": [
+  {
+   "cache_reuse": 0,
+   "request": "old: có ghi chú ở đầu",
+   "ok": true,
+   "error": "",
+   "ttft_s": 0.7961648580094334,
+   "e2e_s": 0.8391765270062024,
+   "n_out": 4,
+   "itl_mean_s": 0.014222531996589774,
+   "prompt_n": 3052,
+   "cache_n": 0,
+   "prompt_ms": 792.145,
+   "predicted_per_second": 70.08363313554175
+  },
+  {
+   "cache_reuse": 0,
+   "request": "new: bỏ ghi chú",
+   "ok": true,
+   "error": "",
+   "ttft_s": 0.942018231988186,
+   "e2e_s": 0.9812939260009443,
+   "n_out": 4,
+   "itl_mean_s": 0.01304330933392824,
+   "prompt_n": 3000,
+   "cache_n": 3,
+   "prompt_ms": 741.168,
+   "predicted_per_second": 76.48573541034598
+  },
+  {
+   "cache_reuse": 256,
+   "request": "old: có ghi chú ở đầu",
+   "ok": true,
+   "error": "",
+   "ttft_s": 0.7764401610038476,
+   "e2e_s": 0.8187374990084209,
+   "n_out": 4,
+   "itl_mean_s": 0.013971859666829308,
+   "prompt_n": 3052,
+   "cache_n": 0,
+   "prompt_ms": 772.654,
+   "predicted_per_second": 71.31311210421222
+  },
+  {
+   "cache_reuse": 256,
+   "request": "new: bỏ ghi chú",
+   "ok": true,
+   "error": "",
+   "ttft_s": 0.20653248099552002,
+   "e2e_s": 0.24364414598676376,
+   "n_out": 4,
+   "itl_mean_s": 0.012183362331901057,
+   "prompt_n": 1,
+   "cache_n": 3002,
+   "prompt_ms": 19.033,
+   "predicted_per_second": 81.96273427681548
+  }
+ ]
+}

@@ -6,14 +6,14 @@ Engine + phiên bản: llama.cpp b12977 (CUDA 12.8) · Model: Qwen3-8B · Ngày 
 
 ## Khuyến nghị
 
-[điền 2–3 câu: dùng engine nào, bản quant nào, mấy slot (-np); throughput hoặc goodput tại knee dưới SLO; bản đó qua gate hay không.]
+Khuyến nghị dùng llama.cpp b12977 với **Qwen3-8B-Q4_K_M**, **4 slot**, đặt phần system và tool cố định ở đầu prompt. Với SLO bên dưới, knee đạt **3.06 req/s**, goodput tại knee **2.44 req/s**. Q4_K_M qua gate KLD và gate tiếng Việt.
 
 | | Giá trị | Lấy từ |
 |---|---|---|
-| Bản quant khuyến nghị | [điền tên file] | `results/quant.json` |
-| Số slot (-np) | [điền] | `results/sweep.json` |
-| Knee dưới SLO (req/s) | [điền] | `results/sweep.json` |
-| SLO đã ghi trước khi đo | TTFT p95 ≤ [điền] s · ITL ≤ [điền] ms | |
+| Bản quant khuyến nghị | Qwen3-8B-Q4_K_M | `results/quant.json` |
+| Số slot (-np) | 4 | `results/sweep.json` |
+| Knee dưới SLO (req/s) | 3.06 | `results/sweep.json` |
+| SLO đã ghi trước khi đo | TTFT p95 ≤ 2 s · ITL ≤ 100 ms | |
 
 ## 1 · KV calculator
 
@@ -48,6 +48,8 @@ Bảng ghi trung vị của 20 lượt mỗi biến thể, một slot, không t�
 
 B chậm hơn A khoảng 35 lần, phù hợp với dự đoán. A giữ khối system và tool ở đầu nên dùng lại gần hết prompt. Với B, token giờ thay đổi ở đầu khiến phần sau phải tính lại. Reuse 256 vẫn chỉ dùng lại 14 token: cơ chế này bỏ qua đoạn thừa trong cache, không bỏ qua token mới đã thay đổi trong prompt. [Kết quả prompt](../results/prompt_order.json).
 
+Thử thêm việc bỏ ghi chú ở đầu prompt: reuse 256 giảm TTFT từ 942 xuống 207 ms và chỉ tính lại 1 token. Reuse có tác dụng khi cắt bớt một đoạn, khác với việc thay token giờ ở B. [Thử cắt prompt](../results/extensions/trim_demo.json).
+
 ![TTFT theo lượt](../results/prompt_order.svg)
 
 ## 3 · Quant ladder và gate
@@ -74,12 +76,21 @@ Q4_K_M nhanh hơn khoảng 62% ở decode, còn prefill thấp hơn khoảng 7% 
 
 ## 4 · Knee
 
-[điền: p95 TTFT theo rate cho từng -np, knee của từng đường, đổi lại ITL thế nào khi thêm slot.]
+SLO ghi trước khi đo: TTFT p95 ≤ 2 s và ITL ≤ 100 ms. Dùng tải open-loop Poisson, 20 request mỗi mức, cùng chuỗi đến với seed 22 và cùng bộ prompt. Mỗi request sinh 32 token; các slot đều được warm-up trước, mỗi slot có context 4.096 token.
+
+| Slot | Knee (req/s) | TTFT p95 tại knee (s) | ITL trung vị tại knee (ms) | Goodput tại knee (req/s) |
+|---|---:|---:|---:|---:|
+| 1 | 2.45 | 1.23 | 12 | 2.07 |
+| 2 | 2.45 | 1.19 | 18 | 2.04 |
+| 4 | 3.06 | 1.49 | 17 | 2.44 |
+| 8 (mở rộng) | 3.06 | 1.01 | 53 | 2.58 |
+
+Bốn và tám slot cùng đạt knee cao nhất; chọn bốn slot vì ITL thấp hơn và cần ít bộ nhớ KV hơn. So với một slot, knee tăng nhưng ITL trung vị cũng tăng từ 12 lên 17 ms; hai slot không cải thiện knee. Tại mức 3.67 req/s của bốn slot, TTFT p95 lên 2.04 s và hàng chờ tăng, nên mức này bị loại. ITL p95 ở các knee đều dưới 100 ms. [Kết quả tải](../results/sweep.json). Thử 8 slot dùng cùng các mức tải và seed; knee dừng ở lần vượt SLO đầu tiên, không chọn lại một điểm tốt hơn ở phía sau. [Kết quả 8 slot](../results/extensions/sweep_8slots.json).
 
 ![Knee](../results/sweep.svg)
 
 ## Giới hạn
 
-[điền: điều gì có thể làm số của bạn sai hoặc không áp dụng được ở nơi khác: máy đang chạy app khác, số lần lặp, model nhỏ hơn đề, tập văn bản KLD nhỏ, task tiếng Việt chỉ 30 câu…]
+Bảng tải dùng một máy, một lượt đo cho mỗi cấu hình và 20 request mỗi mức; p95 và knee có thể dao động giữa các lượt. Tải dùng prefix chung đã warm-up, nên dịch vụ có nhiều prompt khác nhau có thể chậm hơn. Bộ KLD chỉ có 8 chunk, task tiếng Việt chỉ 30 câu; chưa kiểm tra context dài. Kết quả phản ánh cấu hình và điều kiện đo của máy này.
 
 Sử dụng Codex (OpenAI) hỗ trợ tìm hiểu yêu cầu, chạy phép đo, kiểm tra kết quả và biên tập báo cáo. Kết quả được đối chiếu với dữ liệu do starter sinh và log server.
